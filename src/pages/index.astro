@@ -1,0 +1,63 @@
+---
+const title = '聊天记录可视化 · 公开版';
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">▣</span>
+        <div>
+          <h1>聊天记录可视化</h1>
+          <p class="sub">整理后的内容看板 · 主题 / 行动 / 原文</p>
+        </div>
+      </div>
+      <div class="filters">
+        <select id="dateFilter" class="pill"></select>
+        <select id="groupFilter" class="pill"></select>
+        <input id="searchInput" class="search" type="search" placeholder="搜索结论 / 标签 / 行动…" />
+      </div>
+    </header>
+
+    <nav id="tagBar" class="tagbar"></nav>
+
+    <main id="app" class="layout">
+      <section class="col-main">
+        <div id="overview" class="panel overview"></div>
+        <div id="searchResults" class="panel search-results hidden"></div>
+        <div id="cards" class="cards-grid"></div>
+        <div id="empty" class="empty hidden">没有匹配的内容，换个筛选条件试试。</div>
+      </section>
+      <aside class="col-side">
+        <div id="actions" class="panel actions"></div>
+      </aside>
+    </main>
+
+    <div id="drawerMask" class="drawer-mask hidden"></div>
+    <div id="drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawerTitle">内容详情</h2>
+          <p id="drawerMeta" class="sub"></p>
+        </div>
+        <div class="drawer-tools">
+          <input id="chatSearch" class="search small" type="search" placeholder="在当前聊天内搜索…" />
+          <button id="drawerClose" class="close" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div id="chatBody" class="chat-body"></div>
+    </div>
+
+    <footer class="foot">
+      <span id="footInfo"></span>
+    </footer>
+
+    <script is:inline src="/app.js"></script>
+  </body>
+</html>
